@@ -1,0 +1,66 @@
+name: test-coverage
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-coverage:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+          extra-repositories: 'https://x-biosignal.r-universe.dev'
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::covr, any::xml2, x-biosignal/PhysioExperiment@main
+          needs: coverage
+      - name: Measure test coverage
+        shell: Rscript {0}
+        run: |
+          cov <- covr::package_coverage(quiet = FALSE, clean = FALSE)
+          covr::to_cobertura(cov, filename = "cobertura.xml")
+          report <- xml2::xml_root(xml2::read_xml("cobertura.xml"))
+          total <- as.integer(xml2::xml_attr(report, "lines-valid"))
+          hit <- as.integer(xml2::xml_attr(report, "lines-covered"))
+          stopifnot(is.finite(total), total > 0, is.finite(hit), hit >= 0, hit <= total)
+          cat(sprintf("Line coverage: **%.2f%%** (%d of %d lines)\n", 100 * hit / total, hit, total),
+              file = Sys.getenv("GITHUB_STEP_SUMMARY"), append = TRUE)
+      - name: Save coverage report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: cobertura.xml
+          if-no-files-found: error
+
+  codecov:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CODECOV_ENABLED == 'true'
+    needs: test-coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          use_oidc: true
+          files: cobertura.xml
+          disable_search: true
+          fail_ci_if_error: true
