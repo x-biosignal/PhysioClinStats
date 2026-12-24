@@ -1,9 +1,10 @@
 # Multiply impute missing data
 
 Wraps [`mice::mice`](https://amices.org/mice/reference/mice.html) for
-missing-at-random multiple imputation (the default), or delegates to
-rbmi for reference-based (jump-to-reference) imputation. Imputations are
-reproducible under a fixed `seed`.
+missing-at-random multiple imputation. Imputations are reproducible
+under a fixed `seed`. For sensitivity analyses with fixed shifts of
+missing responses, see
+[`analyseEstimand()`](https://x-biosignal.github.io/PhysioClinStats/reference/analyseEstimand.md).
 
 ## Usage
 
@@ -36,9 +37,9 @@ multipleImputation(
 
 - predictors:
 
-  Optional: a character vector of variables to use as predictors for
-  every imputed column, or a full mice `predictorMatrix`. `NULL` uses
-  the mice default.
+  Optional: a character vector of existing column names to use as
+  predictors for every imputed column, or a full mice `predictorMatrix`.
+  `NULL` uses the mice default.
 
 - seed:
 
@@ -46,8 +47,8 @@ multipleImputation(
 
 - reference_based:
 
-  Logical; if `TRUE`, perform reference-based (jump-to-reference)
-  imputation via rbmi (which must be installed).
+  Reserved. `TRUE` raises an error since a reference-based analysis
+  needs a separate longitudinal specification.
 
 - ...:
 

@@ -31,8 +31,9 @@ B <- c(28, 25, 30, 29, 31, 30)      # intervention
 ## 2. Non-overlap effect sizes
 
 The non-overlap family summarises how cleanly the intervention points
-separate from baseline. `resultValue()` pulls the numbers out of the
-returned `AnalysisResult`.
+separate from baseline.
+[`resultValue()`](https://rdrr.io/pkg/PhysioExperiment/man/AnalysisResult-accessors.html)
+pulls the numbers out of the returned `AnalysisResult`.
 
 ``` r
 

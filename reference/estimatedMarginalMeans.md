@@ -45,7 +45,8 @@ estimatedMarginalMeans(model, specs, contrasts = NULL, level = 0.95, ...)
 ## Value
 
 An `AnalysisResult` (`type = "emmeans"`) with `result$emmeans` (the
-marginal-mean table) and, when requested, `result$contrasts`.
+marginal-mean table) and, when requested, `result$contrasts`. Contrasts
+include tests and confidence limits from the same `emmeans` summary.
 
 ## References
 

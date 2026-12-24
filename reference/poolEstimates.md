@@ -20,7 +20,12 @@ poolEstimates(fits, conf_level = 0.95)
   [`coef()`](https://rdrr.io/r/stats/coef.html) and
   [`vcov()`](https://rdrr.io/r/stats/vcov.html)), or a list of tidy data
   frames with columns `term`, `estimate`, and `std.error` (and
-  optionally `df.residual`).
+  optionally `df.residual`). Terms must be unique. Fits and labelled
+  covariance matrices are aligned by term. A completely unlabelled
+  matrix must follow coefficient order. For MMRMs, coefficient-specific
+  complete-data degrees of freedom are used. When these vary across
+  imputations their arithmetic mean is used as an approximation in the
+  Barnard-Rubin adjustment.
 
 - conf_level:
 

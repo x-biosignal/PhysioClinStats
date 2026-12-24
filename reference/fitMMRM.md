@@ -23,7 +23,7 @@ fitMMRM(
   subject,
   covariates = NULL,
   covariance = c("unstructured", "ar1", "compound-symmetry", "toeplitz"),
-  df = c("kenward-roger", "satterthwaite")
+  df = c("kenward-roger", "satterthwaite", "kenward-roger-linear")
 )
 ```
 
@@ -50,8 +50,10 @@ fitMMRM(
 
 - df:
 
-  Denominator-df method: `"kenward-roger"` (default) or
-  `"satterthwaite"` (used by the `mmrm` path only).
+  Denominator-df method: `"kenward-roger"` (default), `"satterthwaite"`
+  or `"kenward-roger-linear"` (used by the `mmrm` path only). The last
+  uses Kenward-Roger degrees of freedom with `mmrm`'s linear covariance
+  adjustment.
 
 ## Value
 

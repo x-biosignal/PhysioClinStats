@@ -35,7 +35,11 @@ coxModel(
 - time, event, covariates:
 
   Alternative to `formula`: the time and event column names and a
-  character vector of covariate columns.
+  character vector of covariate columns. This interface checks follow-up
+  and event codes as in
+  [`survivalFit()`](https://x-biosignal.github.io/PhysioClinStats/reference/survivalFit.md).
+  An explicit formula uses the response and contrasts specified by the
+  caller.
 
 - conf_level:
 

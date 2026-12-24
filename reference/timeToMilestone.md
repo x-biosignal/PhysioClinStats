@@ -3,9 +3,11 @@
 From a long-format longitudinal series, finds for each subject the first
 time its outcome crosses a clinical `threshold`, producing a
 right-censored `(time, event)` pair per subject: `event = 1` at the
-first crossing, or `event = 0` (right-censored) at the last
-observation - or at `censor_at` - for subjects who never attain the
-milestone.
+first crossing, or `event = 0` (right-censored) at the last evaluable
+visit up to and including the cutoff. A missed visit gives no evidence
+of attainment or continued follow-up. A subject with no evaluable visit
+in the window has missing time, event and attainment status and is
+excluded from risk sets.
 
 ## Usage
 
@@ -30,6 +32,9 @@ timeToMilestone(
 - id, time, value:
 
   Column names of the subject id, the visit time and the outcome value.
+  Supply non-missing identifiers, numeric non-negative follow-up times
+  and numeric measurements. Subject-visit keys must be unique. Rows with
+  missing time or measurement do not establish follow-up.
 
 - threshold:
 
@@ -42,14 +47,15 @@ timeToMilestone(
 
 - censor_at:
 
-  Optional common administrative censoring time for non-attainers;
-  defaults to each subject's last observation time.
+  Optional inclusive upper limit on visit times. Later visits are
+  ignored even if they cross the threshold. An administrative cutoff
+  never extends follow-up beyond the last evaluable measurement.
 
 ## Value
 
 A data.frame with columns `id`, `time`, `event` (1 attained / 0
-censored) and `attained`, carrying a `Surv` object as the `"surv"`
-attribute.
+censored) and `attained`, in first appearance order. When `survival` is
+installed the `"surv"` attribute holds a `Surv` object.
 
 ## See also
 

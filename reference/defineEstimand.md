@@ -3,7 +3,7 @@
 Constructs a validated estimand from its five ICH E9(R1) attributes. The
 returned object is a fully-named list (class `"estimand"`) that
 round-trips through the `estimand` slot of an
-[`AnalysisResult`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/AnalysisResult.html).
+[`AnalysisResult`](https://rdrr.io/pkg/PhysioExperiment/man/AnalysisResult.html).
 
 ## Usage
 

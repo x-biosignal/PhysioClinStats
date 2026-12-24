@@ -26,7 +26,9 @@ survivalFit(
 - time, event:
 
   Column names of the follow-up time and the event indicator (1 = event,
-  0 = censored).
+  0 = censored). Logical status and the survival package's legacy 1/2
+  coding (2 = event when present) are supported. Do not mix coding
+  schemes. Use 0/1 if only one status is observed.
 
 - group:
 
@@ -40,7 +42,7 @@ survivalFit(
 
 An object of class `physio_km` (a list) with `fit` (the `survfit`),
 `quantiles` (median / Q1 / Q3 attainment times with CIs, per group) and
-`summary` table, plus `print` and `plot` methods.
+`risk_table` (numbers at risk), plus `print` and `plot` methods.
 
 ## References
 
@@ -59,14 +61,17 @@ if (requireNamespace("survival", quietly = TRUE)) {
   survivalFit(survival::lung, "time", "status", group = "sex")
 }
 #> Kaplan-Meier fit
-#> Call: survfit(formula = form, data = data, conf.int = conf_level)
+#> Call: survfit(formula = fit_form, data = data, conf.int = conf_level)
 #> 
 #>         n events median 0.95LCL 0.95UCL
 #> sex=1 138    112    270     212     310
 #> sex=2  90     53    426     348     550
 #> 
 #> Attainment times (median / quartiles):
-#>  group  Q1 median  Q3 median_lower median_upper
-#>  sex=1 144    270 457          212          310
-#>  sex=2 226    426 687          348          550
+#>  group  Q1 median  Q3 median_lower median_upper Q1_lower Q1_upper Q3_lower
+#>  sex=1 144    270 457          212          310      107      177      387
+#>  sex=2 226    426 687          348          550      186      340      550
+#>  Q3_upper
+#>       574
+#>        NA
 ```

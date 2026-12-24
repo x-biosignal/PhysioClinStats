@@ -1,5 +1,62 @@
 # Changelog
 
+## PhysioClinStats 0.4.0
+
+- [`timeToMilestone()`](https://x-biosignal.github.io/PhysioClinStats/reference/timeToMilestone.md)
+  now excludes visits beyond the inclusive `censor_at` cutoff.
+  Previously an event after the cutoff still counted and a non-attainer
+  could be credited with unobserved follow-up. Censoring now uses the
+  last evaluable visit in the window. Subjects with none have missing
+  time and event status.
+
+- [`milestoneHazard()`](https://x-biosignal.github.io/PhysioClinStats/reference/milestoneHazard.md)
+  treats numeric codes as categories and uses the first observed factor
+  level in level order as the reference, independently of global
+  contrasts. The result identifies each comparison. Use
+  [`coxModel()`](https://x-biosignal.github.io/PhysioClinStats/reference/coxModel.md)
+  for a continuous score. Duplicate subject IDs after a join are
+  rejected.
+
+- [`survivalFit()`](https://x-biosignal.github.io/PhysioClinStats/reference/survivalFit.md)
+  reports quartile confidence limits and retains a single stratum’s
+  label. Named-column survival models reject mixed event codes, invalid
+  confidence levels and negative follow-up times.
+
+- [`analyseEstimand()`](https://x-biosignal.github.io/PhysioClinStats/reference/analyseEstimand.md)
+  supports fixed sensitivity shifts by treatment and visit through
+  `delta`. It reports the number of imputed responses per cell and
+  refits each completed data set before pooling. The first arm and visit
+  remain the references under custom R contrast options.
+
+- Incomplete analyses now require at least two imputations in
+  [`analyseEstimand()`](https://x-biosignal.github.io/PhysioClinStats/reference/analyseEstimand.md).
+  [`multipleImputation()`](https://x-biosignal.github.io/PhysioClinStats/reference/multipleImputation.md)
+  rejects unknown predictor names and fractional imputation counts.
+
+- [`analyseEstimand()`](https://x-biosignal.github.io/PhysioClinStats/reference/analyseEstimand.md)
+  preserves the treatment and visit order and checks subject-visit keys
+  before imputation. The random stream now advances across treatment
+  arms, and complete data are fitted once.
+
+- [`poolEstimates()`](https://x-biosignal.github.io/PhysioClinStats/reference/poolEstimates.md)
+  preserves coefficient-specific MMRM degrees of freedom.
+  [`fitMMRM()`](https://x-biosignal.github.io/PhysioClinStats/reference/fitMMRM.md)
+  and
+  [`analyseEstimand()`](https://x-biosignal.github.io/PhysioClinStats/reference/analyseEstimand.md)
+  also support the optional `df = "kenward-roger-linear"` covariance
+  adjustment.
+
+- [`estimatedMarginalMeans()`](https://x-biosignal.github.io/PhysioClinStats/reference/estimatedMarginalMeans.md)
+  and
+  [`pairwiseContrasts()`](https://x-biosignal.github.io/PhysioClinStats/reference/pairwiseContrasts.md)
+  return contrast confidence limits with the requested confidence level
+  and adjustment.
+
+- [`scedNAP()`](https://x-biosignal.github.io/PhysioClinStats/reference/scedNAP.md)
+  computes the estimate and unbiased variance from ranks and tie counts.
+  Memory grows with the total number of observations, and pair counts
+  can exceed the 32-bit integer limit.
+
 ## PhysioClinStats 0.3.1
 
 ### Documentation

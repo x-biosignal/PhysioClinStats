@@ -71,7 +71,7 @@ doseResponse(
 ## Value
 
 A
-[PhysioExperiment::AnalysisResult](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/AnalysisResult.html)
+[PhysioExperiment::AnalysisResult](https://rdrr.io/pkg/PhysioExperiment/man/AnalysisResult.html)
 of `type = "dose_response"`: `estimate` is the dose effect (slope,
 spline coefficients, or `E0`/`Emax`/`ED50`); `result` holds
 `coefficients`, the `curve` (`dose`, `predicted`), the `fit` and the

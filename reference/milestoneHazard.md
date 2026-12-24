@@ -20,7 +20,13 @@ milestoneHazard(milestone, group, conf_level = 0.95)
 
 - group:
 
-  Column name of the grouping variable.
+  Name of a categorical grouping column. Numeric codes are categories.
+  The first observed factor level (in factor level order) is the
+  reference. Other inputs use the default level order of
+  [`factor()`](https://rdrr.io/r/base/factor.html). For a continuous
+  predictor use
+  [`coxModel()`](https://x-biosignal.github.io/PhysioClinStats/reference/coxModel.md)
+  instead.
 
 - conf_level:
 
@@ -29,7 +35,9 @@ milestoneHazard(milestone, group, conf_level = 0.95)
 ## Value
 
 An `AnalysisResult` (`type = "milestone_hazard"`) as
-[`coxModel()`](https://x-biosignal.github.io/PhysioClinStats/reference/coxModel.md).
+[`coxModel()`](https://x-biosignal.github.io/PhysioClinStats/reference/coxModel.md),
+with the compared levels and reference in `result$coefficients`. A ratio
+above one means faster attainment in the compared group.
 
 ## See also
 
